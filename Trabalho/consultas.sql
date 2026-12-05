@@ -1,0 +1,144 @@
+-- ============================================================================
+-- Trabalho Prático - Banco de Dados I (2º Período)
+-- IF Goiano - Campus Ceres | Sistemas de Informação
+-- Prof.: Paulo Henrique Araujo
+-- Manipulação de Dados (UPDATE / DELETE) e 12 Consultas SQL
+-- ============================================================================
+
+USE locadora_veiculos;
+
+-- ============================================================================
+-- PARTE 1: INSERÇÃO, ATUALIZAÇÃO E EXCLUSÃO DE DADOS
+-- ============================================================================
+
+-- Adiciona um novo cliente 
+INSERT INTO clientes (nome, cpf, cnh, telefone, email, endereco, data_cadastro)
+VALUES ('Larissa Gomes Teixeira', '112.233.445-56', '10000000112', '(62) 99222-3344', 'larissa.teixeira@email.com', 'Rua 10, 150, Ceres-GO', '2026-04-15');
+
+-- Atualiza o telefone do cliente 1 após troca de número
+UPDATE clientes
+SET telefone = '(62) 99888-7766'
+WHERE id_cliente = 1;
+
+-- Atualiza o status do veículo 10 que saiu da manutenção
+UPDATE veiculos
+SET status = 'Disponível'
+WHERE id_veiculo = 10;
+
+-- Reajusta o valor da diária do Toyota Corolla
+UPDATE veiculos
+SET valor_diaria = 265.00
+WHERE id_veiculo = 6;
+
+-- Exclui pagamento lançado em duplicidade (sem registros dependentes)
+DELETE FROM pagamentos
+WHERE id_pagamento = 11;
+
+-- Exclui cliente cadastrado por engano que não possui nenhuma locação
+DELETE FROM clientes
+WHERE id_cliente = 11;
+
+
+
+-- ============================================================================
+-- PARTE 2: 12 CONSULTAS SQL
+-- ============================================================================
+
+-- 01. Quais veículos estão disponíveis com diária até R$ 200,00?
+SELECT id_veiculo, placa, marca, modelo, categoria, valor_diaria
+FROM veiculos
+WHERE status = 'Disponível'
+  AND valor_diaria <= 200.00
+ORDER BY valor_diaria ASC;
+
+-- 02. Quais veículos estão indisponíveis no momento (Alugado ou Manutenção)?
+SELECT id_veiculo, placa, marca, modelo, status
+FROM veiculos
+WHERE status = 'Alugado'
+   OR status = 'Manutenção'
+ORDER BY modelo ASC;
+
+-- 03. Quais locações foram iniciadas entre 01/01/2026 e 31/03/2026?
+SELECT id_locacao, id_cliente, id_veiculo, data_retirada, valor_total, status_locacao
+FROM locacoes
+WHERE data_retirada BETWEEN '2026-01-01' AND '2026-03-31';
+
+-- 04. Quais clientes moram em Ceres-GO e têm a letra 'a' no nome?
+SELECT id_cliente, nome, telefone, endereco
+FROM clientes
+WHERE endereco LIKE '%Ceres-GO%'
+  AND nome LIKE '%a%'
+ORDER BY nome ASC;
+
+-- 05. Qual o cliente, veículo e funcionário de cada locação finalizada?
+SELECT l.id_locacao,
+       c.nome AS cliente,
+       v.modelo AS veiculo,
+       f.nome AS funcionario,
+       l.data_retirada,
+       l.data_devolucao,
+       l.valor_total
+FROM locacoes l
+INNER JOIN clientes c ON l.id_cliente = c.id_cliente
+INNER JOIN veiculos v ON l.id_veiculo = v.id_veiculo
+INNER JOIN funcionarios f ON l.id_funcionario = f.id_funcionario
+WHERE l.status_locacao = 'Finalizada'
+ORDER BY l.data_retirada DESC;
+
+-- 06. Quantos veículos existem por categoria e qual a média, menor e maior diária?
+SELECT categoria,
+       COUNT(id_veiculo) AS total_veiculos,
+       ROUND(AVG(valor_diaria), 2) AS media_diaria,
+       MIN(valor_diaria) AS menor_diaria,
+       MAX(valor_diaria) AS maior_diaria
+FROM veiculos
+GROUP BY categoria
+ORDER BY media_diaria DESC;
+
+-- 07. Qual o valor total já recebido em pagamentos confirmados ('Pago')?
+SELECT SUM(p.valor_pago) AS faturamento_confirmado
+FROM pagamentos p
+INNER JOIN locacoes l ON p.id_locacao = l.id_locacao
+WHERE p.status_pagamento = 'Pago';
+
+-- 08. Quais são os 3 funcionários que mais realizaram atendimentos de locação?
+SELECT f.nome AS funcionario,
+       f.cargo,
+       COUNT(l.id_locacao) AS total_atendimentos
+FROM funcionarios f
+INNER JOIN locacoes l ON f.id_funcionario = l.id_funcionario
+GROUP BY f.id_funcionario, f.nome, f.cargo
+ORDER BY total_atendimentos DESC
+LIMIT 3;
+
+-- 09. Qual o total recebido por cada forma de pagamento confirmada?
+SELECT p.forma_pagamento,
+       SUM(p.valor_pago) AS total_recebido
+FROM pagamentos p
+INNER JOIN locacoes l ON p.id_locacao = l.id_locacao
+WHERE p.status_pagamento = 'Pago'
+GROUP BY p.forma_pagamento
+ORDER BY total_recebido DESC;
+
+-- 10. Quantas locações cada cliente realizou (incluindo quem nunca alugou)?
+SELECT c.id_cliente,
+       c.nome,
+       COUNT(l.id_locacao) AS quantidade_locacoes
+FROM clientes c
+LEFT JOIN locacoes l ON c.id_cliente = l.id_cliente
+GROUP BY c.id_cliente, c.nome
+ORDER BY quantidade_locacoes DESC, c.nome ASC;
+
+-- 11. Quantas vezes cada veículo da frota foi alugado (incluindo os nunca alugados)?
+SELECT v.id_veiculo,
+       v.modelo,
+       v.placa,
+       COUNT(l.id_locacao) AS vezes_alugado
+FROM veiculos v
+LEFT JOIN locacoes l ON v.id_veiculo = l.id_veiculo
+GROUP BY v.id_veiculo, v.modelo, v.placa;
+
+-- 12. Quais são as categorias distintas de veículos cadastradas na frota?
+SELECT DISTINCT categoria
+FROM veiculos
+ORDER BY categoria ASC;
