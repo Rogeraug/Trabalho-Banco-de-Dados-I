@@ -85,6 +85,7 @@ INNER JOIN funcionarios f ON l.id_funcionario = f.id_funcionario
 WHERE l.status_locacao = 'Finalizada'
 ORDER BY l.data_retirada DESC;
 
+
 -- 06. Quantos veículos existem por categoria e qual a média, menor e maior diária?
 SELECT categoria,
        COUNT(id_veiculo) AS total_veiculos,
@@ -95,11 +96,13 @@ FROM veiculos
 GROUP BY categoria
 ORDER BY media_diaria DESC;
 
+
 -- 07. Qual o valor total já recebido em pagamentos confirmados ('Pago')?
 SELECT SUM(p.valor_pago) AS faturamento_confirmado
 FROM pagamentos p
 INNER JOIN locacoes l ON p.id_locacao = l.id_locacao
 WHERE p.status_pagamento = 'Pago';
+
 
 -- 08. Quais são os 3 funcionários que mais realizaram atendimentos de locação?
 SELECT f.nome AS funcionario,
@@ -110,6 +113,7 @@ INNER JOIN locacoes l ON f.id_funcionario = l.id_funcionario
 GROUP BY f.id_funcionario, f.nome, f.cargo
 ORDER BY total_atendimentos DESC
 LIMIT 3;
+
 
 -- 09. Qual o total recebido por cada forma de pagamento confirmada?
 SELECT p.forma_pagamento,
