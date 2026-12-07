@@ -80,17 +80,17 @@ CREATE TABLE pagamentos (
 -- ============================================================================
 
 INSERT INTO clientes (nome, cpf, cnh, telefone, email, endereco, data_cadastro) VALUES
-('Ana Paula Ferreira', '111.222.333-44', '10000000101', '(62) 99111-1001', 'ana.ferreira@email.com', 'Rua das Flores, 120, Ceres-GO', '2025-11-10'),
-('Bruno Henrique Silva', '222.333.444-55', '10000000102', '(62) 99111-1002', 'bruno.silva@email.com', 'Av. Bernardo Sayão, 450, Ceres-GO', '2025-11-15'),
-('Camila Costa Oliveira', '333.444.555-66', '10000000103', '(62) 99111-1003', 'camila.oliveira@email.com', 'Rua 14, 88, Rialma-GO', '2025-12-01'),
-('Daniel Souza Martins', '444.555.666-77', '10000000104', '(62) 99111-1004', 'daniel.martins@email.com', 'Av. Brasil, 900, Ceres-GO', '2025-12-10'),
-('Eduarda Lima Santos', '555.666.777-88', '10000000105', '(62) 99111-1005', 'eduarda.santos@email.com', 'Rua Goiás, 310, Rubiataba-GO', '2025-12-20'),
-('Felipe Almeida Rocha', '666.777.888-99', '10000000106', '(62) 99111-1006', 'felipe.rocha@email.com', 'Av. Goiás, 512, Ceres-GO', '2026-01-05'),
-('Gabriela Mendes Dias', '777.888.999-00', '10000000107', '(62) 99111-1007', 'gabriela.dias@email.com', 'Rua São Paulo, 75, Rialma-GO', '2026-01-12'),
-('Hugo Pereira Nogueira', '888.999.000-11', '10000000108', '(62) 99111-1008', 'hugo.nogueira@email.com', 'Rua 08, 220, Ceres-GO', '2026-01-20'),
-('Isabela Ribeiro Castro', '999.000.111-22', '10000000109', '(62) 99111-1009', 'isabela.castro@email.com', 'Av. Central, 610, Carmo do Rio Verde-GO', '2026-02-01'),
-('João Pedro Barbosa', '000.111.222-33', '10000000110', '(62) 99111-1010', 'joao.barbosa@email.com', 'Rua das Palmeiras, 45, Ceres-GO', '2026-02-15'),
-('Cliente Cadastro Engano', '123.456.789-00', '10000000111', '(62) 99111-9999', 'teste.engano@email.com', 'Rua Temporária, 01, Ceres-GO', '2026-04-12');
+('Ana Paula Ferreira', '111.222.333-44', '10000000101', '(62) 99111-1001', 'ana.ferreira@gmail.com', 'Rua das Flores, 120, Ceres-GO', '2025-11-10'),
+('Bruno Henrique Silva', '222.333.444-55', '10000000102', '(62) 99111-1002', 'bruno.silva@gmail.com', 'Av. Bernardo Sayão, 450, Ceres-GO', '2025-11-15'),
+('Camila Costa Oliveira', '333.444.555-66', '10000000103', '(62) 99111-1003', 'camila.oliveira@gmail.com', 'Rua 14, 88, Rialma-GO', '2025-12-01'),
+('Daniel Souza Martins', '444.555.666-77', '10000000104', '(62) 99111-1004', 'daniel.martins@gmail.com', 'Av. Brasil, 900, Ceres-GO', '2025-12-10'),
+('Eduarda Lima Santos', '555.666.777-88', '10000000105', '(62) 99111-1005', 'eduarda.santos@gmail.com', 'Rua Goiás, 310, Rubiataba-GO', '2025-12-20'),
+('Felipe Almeida Rocha', '666.777.888-99', '10000000106', '(62) 99111-1006', 'felipe.rocha@gmail.com', 'Av. Goiás, 512, Ceres-GO', '2026-01-05'),
+('Gabriela Mendes Dias', '777.888.999-00', '10000000107', '(62) 99111-1007', 'gabriela.dias@gmail.com', 'Rua São Paulo, 75, Rialma-GO', '2026-01-12'),
+('Hugo Pereira Nogueira', '888.999.000-11', '10000000108', '(62) 99111-1008', 'hugo.nogueira@gmail.com', 'Rua 08, 220, Ceres-GO', '2026-01-20'),
+('Isabela Ribeiro Castro', '999.000.111-22', '10000000109', '(62) 99111-1009', 'isabela.castro@gmail.com', 'Av. Central, 610, Carmo do Rio Verde-GO', '2026-02-01'),
+('João Pedro Barbosa', '000.111.222-33', '10000000110', '(62) 99111-1010', 'joao.barbosa@gmail.com', 'Rua das Palmeiras, 45, Ceres-GO', '2026-02-15'),
+('Cliente Cadastro Engano', '123.456.789-00', '10000000111', '(62) 99111-9999', 'teste.engano@gmail.com', 'Rua Temporária, 01, Ceres-GO', '2026-04-12');
 
 INSERT INTO veiculos (placa, marca, modelo, ano, categoria, valor_diaria, status) VALUES
 ('ABC1D23', 'Fiat', 'Argo', 2023, 'Econômico', 120.00, 'Disponível'),

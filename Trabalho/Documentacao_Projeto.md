@@ -3,7 +3,7 @@
 **Instituição:** Instituto Federal Goiano (IF Goiano) – Campus Ceres  
 **Curso:** Sistemas de Informação  
 **Disciplina:** Banco de Dados I (2º Período)  
-**Integrantes:** [Matheus da Silva Martins], [Pedro Henrique Gonçalves Ribeiro], [Roger Augusto Camargo de Faria], [Weber Júnior Lopes de Azevedo]  
+**Integrantes:** Matheus da Silva Martins, Pedro Henrique Gonçalves Ribeiro, Roger Augusto Camargo de Faria, Weber Júnior Lopes de Azevedo
 **Professor:** Paulo Henrique Araujo  
 **Local e Data:** Ceres – GO, 2026  
 
