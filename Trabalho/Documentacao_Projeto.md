@@ -10,7 +10,7 @@
 ---
 
 ## 1. Apresentação e Objetivo do Sistema
-O Sistema de Locação de Veículos é um banco de dados relacional feito em MySQL 8 para organizar os registros de uma pequena locadora de carros, permitindo controlar clientes, veículos, funcionários, locações e pagamentos.
+O Sistema de Locação de Veículos é um banco de dados relacional para organizar os registros de uma pequena locadora de carros, permitindo controlar clientes, veículos, funcionários, locações e pagamentos.
 
 ## 2. Descrição do Cenário e Problema Atendido
 Em uma locadora pequena, o controle em papel ou planilhas gera problemas como cadastro duplicado de CPF ou placa, dificuldade para saber quais carros estão disponíveis e falta de controle sobre quem atendeu cada locação ou quais pagamentos estão pendentes. O banco de dados resolve esses problemas centralizando as informações e ligando os registros entre si.
@@ -20,7 +20,7 @@ Em uma locadora pequena, o controle em papel ou planilhas gera problemas como ca
 - **Operações:** cadastro de clientes, veículos e funcionários, registro de locações, registro de pagamentos, atualização de dados, exclusão e consultas.
 
 ## 4. Modelagem (MER e DER)
-O banco `locadora_veiculos` possui 5 tabelas relacionadas (`clientes`, `veiculos`, `funcionarios`, `locacoes`, `pagamentos`). O diagrama completo está no arquivo `DER.mmd`.
+O banco `locadora_veiculos` possui 5 tabelas relacionadas (`clientes`, `veiculos`, `funcionarios`, `locacoes`, `pagamentos`). Os diagramas completos estão na pasta `DER` e `MER`.
 
 ### Relacionamentos e Cardinalidades
 - `clientes` (1) : (N) `locacoes`: um cliente pode fazer várias locações.
@@ -36,6 +36,6 @@ O banco `locadora_veiculos` possui 5 tabelas relacionadas (`clientes`, `veiculos
 5. **`pagamentos`**: `id_pagamento` (PK), `id_locacao` (FK), `data_pagamento`, `valor_pago`, `forma_pagamento`, `status_pagamento`.
 
 ## 6. Scripts SQL
-- **`Banco.sql`**: cria o banco `locadora_veiculos`, as 5 tabelas com suas chaves e restrições, e insere 52 registros consistentes.
-- **`consultas.sql`**: executa 1 `INSERT`, 3 `UPDATE`, 2 `DELETE` seguros (sem erro de chave estrangeira) e 12 consultas cobrindo `SELECT`, `WHERE`, `ORDER BY`, `DISTINCT`, `LIMIT`, `AND`, `OR`, `BETWEEN`, `LIKE`, `COUNT()`, `SUM()`, `AVG()`, `MAX()`, `MIN()`, `GROUP BY`, `INNER JOIN` e `LEFT JOIN`.
+- **`Banco.sql`**: cria o banco `locadora_veiculos`, as 5 tabelas com suas chaves e restrições, e insere registros consistentes.
+- **`consultas.sql`**: executa `INSERT`, `UPDATE`, `DELETE` e 12 consultas cobrindo `SELECT`, `WHERE`, `ORDER BY`, `DISTINCT`, `LIMIT`, `AND`, `OR`, `BETWEEN`, `LIKE`, `COUNT()`, `SUM()`, `AVG()`, `MAX()`, `MIN()`, `GROUP BY`, `INNER JOIN` e `LEFT JOIN`.
 
