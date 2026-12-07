@@ -39,8 +39,3 @@ O banco `locadora_veiculos` possui 5 tabelas relacionadas (`clientes`, `veiculos
 - **`Banco.sql`**: cria o banco `locadora_veiculos`, as 5 tabelas com suas chaves e restrições, e insere 52 registros consistentes.
 - **`consultas.sql`**: executa 1 `INSERT`, 3 `UPDATE`, 2 `DELETE` seguros (sem erro de chave estrangeira) e 12 consultas cobrindo `SELECT`, `WHERE`, `ORDER BY`, `DISTINCT`, `LIMIT`, `AND`, `OR`, `BETWEEN`, `LIKE`, `COUNT()`, `SUM()`, `AVG()`, `MAX()`, `MIN()`, `GROUP BY`, `INNER JOIN` e `LEFT JOIN`.
 
-## 7. Evidências de Execução (MySQL Workbench)
-- **Print 1 – Criação do Banco e Tabelas:** `[Colar captura de tela aqui]`
-- **Print 2 – Inserção dos Dados (`INSERT INTO`):** `[Colar captura de tela aqui]`
-- **Print 3 – Atualização e Exclusão (`UPDATE` e `DELETE`):** `[Colar captura de tela aqui]`
-- **Print 4 – Resultados das 12 Consultas:** `[Colar captura de tela aqui]`
