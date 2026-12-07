@@ -10,23 +10,23 @@
 ---
 
 ## 1. Apresentação e Objetivo do Sistema
-O **Sistema de Locação de Veículos** é um banco de dados relacional em MySQL 8 criado para organizar os registros de uma pequena locadora de carros, permitindo controlar clientes, veículos, funcionários, contratos de locação e pagamentos de forma prática e segura.
+O Sistema de Locação de Veículos é um banco de dados relacional feito em MySQL 8 para organizar os registros de uma pequena locadora de carros, permitindo controlar clientes, veículos, funcionários, locações e pagamentos.
 
 ## 2. Descrição do Cenário e Problema Atendido
-Em uma locadora pequena, o controle em papel ou planilhas gera problemas como cadastro duplicado de CPF ou placa, dificuldade para saber quais carros estão disponíveis e falta de controle sobre quem atendeu cada locação ou quais pagamentos estão pendentes. O banco de dados resolve esses problemas centralizando as informações e garantindo a integridade entre elas.
+Em uma locadora pequena, o controle em papel ou planilhas gera problemas como cadastro duplicado de CPF ou placa, dificuldade para saber quais carros estão disponíveis e falta de controle sobre quem atendeu cada locação ou quais pagamentos estão pendentes. O banco de dados resolve esses problemas centralizando as informações e ligando os registros entre si.
 
 ## 3. Principais Informações Armazenadas e Operações
 - **Informações:** dados dos clientes, frota de veículos, funcionários, contratos de locação e pagamentos.
-- **Operações:** cadastro de clientes/veículos/funcionários, registro de locações, registro de pagamentos, atualização de dados, exclusão segura e consultas gerenciais.
+- **Operações:** cadastro de clientes, veículos e funcionários, registro de locações, registro de pagamentos, atualização de dados, exclusão e consultas.
 
 ## 4. Modelagem (MER e DER)
-O banco `locadora_veiculos` possui **5 tabelas relacionadas** (`clientes`, `veiculos`, `funcionarios`, `locacoes`, `pagamentos`). O diagrama completo encontra-se no arquivo `DER.mmd`.
+O banco `locadora_veiculos` possui 5 tabelas relacionadas (`clientes`, `veiculos`, `funcionarios`, `locacoes`, `pagamentos`). O diagrama completo está no arquivo `DER.mmd`.
 
 ### Relacionamentos e Cardinalidades
-- `clientes` (1) : (N) `locacoes` — Um cliente pode fazer várias locações.
-- `veiculos` (1) : (N) `locacoes` — Um veículo pode ser alugado várias vezes em datas diferentes.
-- `funcionarios` (1) : (N) `locacoes` — Um funcionário pode atender várias locações.
-- `locacoes` (1) : (N) `pagamentos` — Uma locação pode ter um ou mais pagamentos.
+- `clientes` (1) : (N) `locacoes`: um cliente pode fazer várias locações.
+- `veiculos` (1) : (N) `locacoes`: um veículo pode ser alugado várias vezes em datas diferentes.
+- `funcionarios` (1) : (N) `locacoes`: um funcionário pode atender várias locações.
+- `locacoes` (1) : (N) `pagamentos`: uma locação pode ter um ou mais pagamentos.
 
 ## 5. Estrutura Lógica das 5 Tabelas
 1. **`clientes`**: `id_cliente` (PK), `nome`, `cpf` (UNIQUE), `cnh` (UNIQUE), `telefone`, `email`, `endereco`, `data_cadastro`.
@@ -36,8 +36,8 @@ O banco `locadora_veiculos` possui **5 tabelas relacionadas** (`clientes`, `veic
 5. **`pagamentos`**: `id_pagamento` (PK), `id_locacao` (FK), `data_pagamento`, `valor_pago`, `forma_pagamento`, `status_pagamento`.
 
 ## 6. Scripts SQL
-- **`01_criacao_e_populacao.sql`**: cria o banco `locadora_veiculos`, as 5 tabelas com suas chaves e restrições, e insere 52 registros consistentes.
-- **`02_manipulacao_e_consultas.sql`**: executa 3 `UPDATE`, 2 `DELETE` seguros (sem erro de chave estrangeira) e 12 consultas cobrindo `SELECT`, `WHERE`, `ORDER BY`, `DISTINCT`, `LIMIT`, `AND`, `OR`, `BETWEEN`, `LIKE`, `COUNT()`, `SUM()`, `AVG()`, `MAX()`, `MIN()`, `GROUP BY`, `INNER JOIN` e `LEFT JOIN`.
+- **`Banco.sql`**: cria o banco `locadora_veiculos`, as 5 tabelas com suas chaves e restrições, e insere 52 registros consistentes.
+- **`consultas.sql`**: executa 1 `INSERT`, 3 `UPDATE`, 2 `DELETE` seguros (sem erro de chave estrangeira) e 12 consultas cobrindo `SELECT`, `WHERE`, `ORDER BY`, `DISTINCT`, `LIMIT`, `AND`, `OR`, `BETWEEN`, `LIKE`, `COUNT()`, `SUM()`, `AVG()`, `MAX()`, `MIN()`, `GROUP BY`, `INNER JOIN` e `LEFT JOIN`.
 
 ## 7. Evidências de Execução (MySQL Workbench)
 - **Print 1 – Criação do Banco e Tabelas:** `[Colar captura de tela aqui]`

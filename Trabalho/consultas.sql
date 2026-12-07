@@ -13,7 +13,7 @@ USE locadora_veiculos;
 
 -- Adiciona um novo cliente 
 INSERT INTO clientes (nome, cpf, cnh, telefone, email, endereco, data_cadastro)
-VALUES ('Larissa Gomes Teixeira', '112.233.445-56', '10000000112', '(62) 99222-3344', 'larissa.teixeira@email.com', 'Rua 10, 150, Ceres-GO', '2026-04-15');
+VALUES ('Larissa Gomes Teixeira', '112.233.445-56', '10000000112', '(62) 99222-3344', 'larissa.teixeira@gmail.com', 'Rua 10, 150, Ceres-GO', '2026-04-15');
 
 -- Atualiza o telefone do cliente 1 após troca de número
 UPDATE clientes
@@ -89,7 +89,7 @@ ORDER BY l.data_retirada DESC;
 -- 06. Quantos veículos existem por categoria e qual a média, menor e maior diária?
 SELECT categoria,
        COUNT(id_veiculo) AS total_veiculos,
-       ROUND(AVG(valor_diaria), 2) AS media_diaria,
+       AVG(valor_diaria) AS media_diaria,
        MIN(valor_diaria) AS menor_diaria,
        MAX(valor_diaria) AS maior_diaria
 FROM veiculos
