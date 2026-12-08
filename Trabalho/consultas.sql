@@ -1,26 +1,76 @@
 -- ============================================================================
--- Trabalho Prático - Banco de Dados I (2º Período)
+-- Trabalho - Banco de Dados I (2º Período)
 -- IF Goiano - Campus Ceres | Sistemas de Informação
--- Prof.: Paulo Henrique Araujo
+-- Prof.: Paulo Henrique
 -- Manipulação de Dados (UPDATE / DELETE) e 12 Consultas SQL
 -- ============================================================================
 
 USE locadora_veiculos;
 
 -- ============================================================================
--- PARTE 1: INSERÇÃO, ATUALIZAÇÃO E EXCLUSÃO DE DADOS
+-- Manipulação de Dados (UPDATE / DELETE) 
 -- ============================================================================
 
--- Adiciona um novo cliente 
-INSERT INTO clientes (nome, cpf, cnh, telefone, email, endereco, data_cadastro)
-VALUES ('Larissa Gomes Teixeira', '112.233.445-56', '10000000112', '(62) 99222-3344', 'larissa.teixeira@gmail.com', 'Rua 10, 150, Ceres-GO', '2026-04-15');
+-- ============================================================================
+-- TABELA CLIENTES
+-- ============================================================================
 
--- Atualiza o telefone do cliente 1 após troca de número
+-- Atualiza o telefone do cliente 1 
 UPDATE clientes
 SET telefone = '(62) 99888-7766'
 WHERE id_cliente = 1;
 
--- Atualiza o status do veículo 10 que saiu da manutenção
+-- Deleta o cliente 2
+DELETE 
+FROM clientes
+WHERE id_cliente = 2;
+
+-- Atualiza o email do cliente 1
+UPDATE clientes
+SET email = 'matheus@gmail.com'
+WHERE id_cliente = 1;
+
+-- Atualiza o endereço do cliente 3 
+UPDATE clientes
+SET endereco = 'Rua A, 67, Carmo-GO'
+WHERE id_cliente = 3;
+
+-- Deleta o cliente 1
+DELETE 
+FROM clientes
+WHERE id_cliente = 1;
+
+-- Atualiza o endereço do cliente 5 
+UPDATE clientes
+SET endereco = 'Rua B, 68, Carmo-GO'
+WHERE id_cliente = 5;
+
+-- Atualiza o telefone do cliente 3 
+UPDATE clientes
+SET telefone = '(62) 99777-4411'
+WHERE id_cliente = 3;
+
+-- Deleta o cliente 3
+DELETE 
+FROM clientes
+WHERE id_cliente = 3;
+
+-- Atualiza o email do cliente 5
+UPDATE clientes
+SET email = 'roger@gmail.com'
+WHERE id_cliente = 5;
+
+-- Atualiza o telefone do cliente 5 
+UPDATE clientes
+SET telefone = '(62) 99333-5566'
+WHERE id_cliente = 5;
+
+
+-- ============================================================================
+-- TABELA VEICULOS
+-- ============================================================================
+
+-- Atualiza o status do veículo 10
 UPDATE veiculos
 SET status = 'Disponível'
 WHERE id_veiculo = 10;
@@ -30,18 +80,28 @@ UPDATE veiculos
 SET valor_diaria = 265.00
 WHERE id_veiculo = 6;
 
--- Exclui pagamento lançado em duplicidade (sem registros dependentes)
-DELETE FROM pagamentos
-WHERE id_pagamento = 11;
 
--- Exclui cliente cadastrado por engano que não possui nenhuma locação
-DELETE FROM clientes
-WHERE id_cliente = 11;
+-- ============================================================================
+-- TABELA VEICULOS
+-- ============================================================================
+
+-- Exclui pagamento finalizado
+DELETE FROM pagamentos
+WHERE id_pagamento = 10;
+
+
+-- ============================================================================
+-- TABELA LOCAÇÕES
+-- ============================================================================
 
 
 
 -- ============================================================================
--- PARTE 2: 12 CONSULTAS SQL
+-- TABELA PAGAMENTOS
+-- ============================================================================
+
+-- ============================================================================
+--  12 CONSULTAS SQL
 -- ============================================================================
 
 -- 01. Quais veículos estão disponíveis com diária até R$ 200,00?

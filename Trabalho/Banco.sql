@@ -63,7 +63,7 @@ CREATE TABLE locacoes (
     FOREIGN KEY (id_funcionario) REFERENCES funcionarios(id_funcionario)
 );
 
--- 5. Tabela de pagamentos 
+-- 5. Tabela de pagamentos
 CREATE TABLE pagamentos (
     id_pagamento INT NOT NULL AUTO_INCREMENT,
     id_locacao INT NOT NULL,
@@ -89,8 +89,7 @@ INSERT INTO clientes (nome, cpf, cnh, telefone, email, endereco, data_cadastro) 
 ('Gabriela Mendes Dias', '777.888.999-00', '10000000107', '(62) 99111-1007', 'gabriela.dias@gmail.com', 'Rua São Paulo, 75, Rialma-GO', '2026-01-12'),
 ('Hugo Pereira Nogueira', '888.999.000-11', '10000000108', '(62) 99111-1008', 'hugo.nogueira@gmail.com', 'Rua 08, 220, Ceres-GO', '2026-01-20'),
 ('Isabela Ribeiro Castro', '999.000.111-22', '10000000109', '(62) 99111-1009', 'isabela.castro@gmail.com', 'Av. Central, 610, Carmo do Rio Verde-GO', '2026-02-01'),
-('João Pedro Barbosa', '000.111.222-33', '10000000110', '(62) 99111-1010', 'joao.barbosa@gmail.com', 'Rua das Palmeiras, 45, Ceres-GO', '2026-02-15'),
-('Cliente Cadastro Engano', '123.456.789-00', '10000000111', '(62) 99111-9999', 'teste.engano@gmail.com', 'Rua Temporária, 01, Ceres-GO', '2026-04-12');
+('João Pedro Barbosa', '000.111.222-33', '10000000110', '(62) 99111-1010', 'joao.barbosa@gmail.com', 'Rua das Palmeiras, 45, Ceres-GO', '2026-02-15');
 
 INSERT INTO veiculos (placa, marca, modelo, ano, categoria, valor_diaria, status) VALUES
 ('ABC1D23', 'Fiat', 'Argo', 2023, 'Econômico', 120.00, 'Disponível'),
@@ -138,5 +137,4 @@ INSERT INTO pagamentos (id_locacao, data_pagamento, valor_pago, forma_pagamento,
 (7, '2026-04-01', 420.00, 'PIX', 'Pendente'),
 (8, '2026-04-02', 950.00, 'Cartão de Crédito', 'Pendente'),
 (9, '2026-04-05', 840.00, 'PIX', 'Cancelado'),
-(10, '2026-04-12', 240.00, 'PIX', 'Pago'),
 (10, '2026-04-12', 240.00, 'PIX', 'Pago');
