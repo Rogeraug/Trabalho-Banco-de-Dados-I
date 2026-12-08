@@ -1,7 +1,7 @@
 -- ============================================================================
--- Trabalho Prático - Banco de Dados I (2º Período)
+-- Trabalho - Banco de Dados I (2º Período)
 -- IF Goiano - Campus Ceres | Sistemas de Informação
--- Prof.: Paulo Henrique Araujo
+-- Prof.: Paulo Henrique 
 -- Tema: Sistema de Locação de Veículos
 -- ============================================================================
 
@@ -46,7 +46,7 @@ CREATE TABLE funcionarios (
     PRIMARY KEY (id_funcionario)
 );
 
--- 4. Tabela de locações (depende de clientes, veiculos e funcionarios)
+-- 4. Tabela de locações 
 CREATE TABLE locacoes (
     id_locacao INT NOT NULL AUTO_INCREMENT,
     id_cliente INT NOT NULL,
@@ -63,7 +63,7 @@ CREATE TABLE locacoes (
     FOREIGN KEY (id_funcionario) REFERENCES funcionarios(id_funcionario)
 );
 
--- 5. Tabela de pagamentos (depende de locacoes)
+-- 5. Tabela de pagamentos 
 CREATE TABLE pagamentos (
     id_pagamento INT NOT NULL AUTO_INCREMENT,
     id_locacao INT NOT NULL,
@@ -76,7 +76,7 @@ CREATE TABLE pagamentos (
 );
 
 -- ============================================================================
--- INSERÇÃO DE DADOS (mínimo de 10 registros por tabela)
+-- INSERÇÃO DE DADOS 
 -- ============================================================================
 
 INSERT INTO clientes (nome, cpf, cnh, telefone, email, endereco, data_cadastro) VALUES
