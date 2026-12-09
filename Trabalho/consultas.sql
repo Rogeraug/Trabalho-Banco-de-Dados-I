@@ -12,72 +12,60 @@ USE locadora_veiculos;
 -- ============================================================================
 
 -- TABELA PAGAMENTOS
--- Confirma o pagamento 7 que estava pendente
-UPDATE pagamentos
-SET status_pagamento = 'Pago'
-WHERE id_pagamento = 7;
 
--- Exclui pagamento lançado em duplicidade (sem registros dependentes)
-DELETE FROM pagamentos
-WHERE id_pagamento = 11;
+-- Confirma o pagamento 7 que estava pendente
+UPDATE pagamentos SET status_pagamento = 'Pago' WHERE id_pagamento = 7;
+
+-- Exclui pagamento finalizado
+DELETE FROM pagamentos WHERE id_pagamento = 10;
+
 
 -- TABELA VEICULOS
+
 -- Atualiza o status do veículo 10
-UPDATE veiculos
-SET status = 'Disponível'
-WHERE id_veiculo = 10;
+UPDATE veiculos SET status = 'Disponível' WHERE id_veiculo = 10;
 
 -- Reajusta o valor da diária do Toyota Corolla
-UPDATE veiculos
-SET valor_diaria = 265.00
-WHERE id_veiculo = 6;
+UPDATE veiculos SET valor_diaria = 265.00 WHERE id_veiculo = 6;
+
 
 -- TABELA LOCAÇÕES
+
 -- Finaliza a locação 7 registrando a data de devolução
-UPDATE locacoes
-SET status_locacao = 'Finalizada',
-    data_devolucao = '2026-04-04'
-WHERE id_locacao = 7;
+UPDATE locacoes SET status_locacao = 'Finalizada', data_devolucao = '2026-04-04' WHERE id_locacao = 7;
+
 
 -- TABELA CLIENTES
+
 -- Atualiza o telefone do cliente 1
-UPDATE clientes
-SET telefone = '(62) 99888-7766'
-WHERE id_cliente = 1;
+UPDATE clientes SET telefone = '(62) 99888-7766' WHERE id_cliente = 1;
 
 -- Atualiza o email do cliente 1
-UPDATE clientes
-SET email = 'matheus@gmail.com'
-WHERE id_cliente = 1;
+UPDATE clientes SET email = 'matheus@gmail.com' WHERE id_cliente = 1;
+
+-- Deleta o cliente 1
+DELETE FROM clientes WHERE id_cliente = 1;
 
 -- Atualiza o endereço do cliente 3
-UPDATE clientes
-SET endereco = 'Rua A, 67, Carmo-GO'
-WHERE id_cliente = 3;
+UPDATE clientes SET endereco = 'Rua A, 67, Carmo-GO' WHERE id_cliente = 3;
 
 -- Atualiza o telefone do cliente 3
-UPDATE clientes
-SET telefone = '(62) 99777-4411'
-WHERE id_cliente = 3;
+UPDATE clientes SET telefone = '(62) 99777-4411' WHERE id_cliente = 3;
 
 -- Atualiza o endereço do cliente 5
-UPDATE clientes
-SET endereco = 'Rua B, 68, Carmo-GO'
-WHERE id_cliente = 5;
+UPDATE clientes SET endereco = 'Rua B, 68, Carmo-GO' WHERE id_cliente = 5;
 
 -- Atualiza o email do cliente 5
-UPDATE clientes
-SET email = 'roger@gmail.com'
-WHERE id_cliente = 5;
+UPDATE clientes SET email = 'roger@gmail.com' WHERE id_cliente = 5;
+
+-- Deleta o cliente 3
+DELETE FROM clientes WHERE id_cliente = 3;
 
 -- Atualiza o telefone do cliente 5
-UPDATE clientes
-SET telefone = '(62) 99333-5566'
-WHERE id_cliente = 5;
+UPDATE clientes SET telefone = '(62) 99333-5566' WHERE id_cliente = 5;
 
--- Deleta o cliente 11 (cadastrado por engano, sem locações)
-DELETE FROM clientes
-WHERE id_cliente = 11;
+-- Deleta o cliente 2
+DELETE FROM clientes WHERE id_cliente = 2;
 
 
 -- ============================================================================
