@@ -12,21 +12,13 @@ USE locadora_veiculos;
 -- ============================================================================
 
 
--- TABELA LOCAÇÕES
-
--- Atualiza a locação 7 para finalizada e define a data de devolução #1
-UPDATE locacoes SET status_locacao = 'Finalizada', data_devolucao = '2026-04-04' WHERE id_locacao = 7;
-
--- Deleta a locação 4 #2
-DELETE FROM locacoes WHERE id_locacao = 4;
-
 -- TABELA PAGAMENTOS
 
 -- Atualiza o status de pagamento do pagamento 7 #1
 UPDATE pagamentos SET status_pagamento = 'Pago' WHERE id_pagamento = 7;
 
--- Deleta o pagamento 10 #2
-DELETE FROM pagamentos WHERE id_pagamento = 10;
+-- Deleta o pagamento 3 #2
+DELETE FROM pagamentos WHERE id_pagamento = 3;
 
 -- Atualiza status de pagamento do pagamento 1 #3
 UPDATE pagamentos SET status_pagamento = 'Cancelado' WHERE id_pagamento = 1;
@@ -40,8 +32,8 @@ DELETE FROM pagamentos WHERE id_pagamento = 1;
 -- Atualiza a data de pagamento do pagamento 3 #6
 UPDATE pagamentos SET data_pagamento = '2026-02-06' WHERE id_pagamento = 3;
 
--- Deleta o pagamento 2 #7
-DELETE FROM pagamentos WHERE id_pagamento = 2;
+-- Deleta o pagamento 5 #7
+DELETE FROM pagamentos WHERE id_pagamento = 5;
 
 -- Atualiza a forma de pagamento do pagamento 4 #8
 UPDATE pagamentos SET forma_pagamento = 'Cartão de Débito' WHERE id_pagamento = 4;
@@ -49,8 +41,31 @@ UPDATE pagamentos SET forma_pagamento = 'Cartão de Débito' WHERE id_pagamento 
 -- Atualiza o status de pagamento do pagamento 8 #9
 UPDATE pagamentos SET status_pagamento = 'Pago' WHERE id_pagamento = 8;
 
--- Deleta o pagamento 8 #10
-DELETE FROM pagamentos WHERE id_pagamento = 8;
+-- Deleta o pagamento 4 #10
+DELETE FROM pagamentos WHERE id_pagamento = 4;
+
+
+-- TABELA LOCAÇÕES
+
+
+-- Atualiza a locação 7 para finalizada e define a data de devolução #1
+UPDATE locacoes SET status_locacao = 'Finalizada', data_devolucao = '2026-04-04' WHERE id_locacao = 7;
+
+-- Deleta a locação 4 #2
+DELETE FROM locacoes WHERE id_locacao = 4;
+
+-- Deleta a locação 1 #3
+DELETE FROM locacoes WHERE id_locacao = 1;
+
+-- Atualiza a locação 8 para cancelada e define a data de devolução #4
+UPDATE locacoes SET status_locacao = 'Cancelada', data_devolucao = '2026-04-08' WHERE id_locacao = 8;
+
+-- Deleta a locação 5 #5
+DELETE FROM locacoes WHERE id_locacao = 5;
+
+-- Deleta a locação 3 #6
+DELETE FROM locacoes WHERE id_locacao = 3;
+
 
 -- TABELA VEICULOS
 
@@ -114,8 +129,8 @@ DELETE  FROM clientes WHERE id_cliente = 3;
 -- Atualiza o telefone do cliente 5 #9
 UPDATE clientes SET telefone = '(62) 99333-5566' WHERE id_cliente = 5;
 
--- Deleta o cliente 2 #10
-DELETE  FROM clientes WHERE id_cliente = 2;
+-- Deleta o cliente 10 #10
+DELETE  FROM clientes WHERE id_cliente = 10;
 
 
 -- TABELA FUNCIONÁRIOS
@@ -123,10 +138,32 @@ DELETE  FROM clientes WHERE id_cliente = 2;
 -- Atualiza o cargo do funcionário 1 #1
 UPDATE funcionarios SET cargo = 'Gerente' WHERE id_funcionario = 1;
 
--- Deleta o funcionário 2 #2
-DELETE FROM funcionarios WHERE id_funcionario = 2;
+-- Deleta o funcionário 10 #2
+DELETE FROM funcionarios WHERE id_funcionario = 10;
 
--- 
+-- Atualiza o telefone do funcionário 7 #3
+UPDATE funcionarios SET telefone = '(62) 99444-5577' WHERE id_funcionario = 7;
+
+-- Atualiza o nome do funcionário 3 #4
+UPDATE funcionarios SET nome = 'Carlos Eduardo' WHERE id_funcionario = 3;
+
+-- Atualiza o nome do funcionário 2 #5
+UPDATE funcionarios SET nome = 'Maria Silva' WHERE id_funcionario = 2;
+
+-- Atualiza o cargo do funcionário 4 #6
+UPDATE funcionarios SET cargo = 'Atendente' WHERE id_funcionario = 4;
+
+-- Deleta o telefone do funcionário 3 #7
+UPDATE funcionarios SET telefone = '(62) 99666-7788' WHERE id_funcionario = 3;
+
+-- Atualiza o nome do funcionário 9 #8
+UPDATE funcionarios SET nome = 'Fernanda Silva' WHERE id_funcionario = 9;
+
+-- Atualiza o telefone do funcionário 9 #9
+UPDATE funcionarios SET telefone = '(62) 99555-6677' WHERE id_funcionario = 9;
+
+-- Deleta o funcionário 9 #10
+DELETE FROM funcionarios WHERE id_funcionario = 9;
 
 
 -- ============================================================================
