@@ -13,16 +13,39 @@ USE locadora_veiculos;
 
 -- TABELA PAGAMENTOS
 
--- Confirma o pagamento 7 que estava pendente
+-- Atualiza o status de pagamento do pagamento 7 #1
 UPDATE pagamentos SET status_pagamento = 'Pago' WHERE id_pagamento = 7;
 
--- Exclui pagamento finalizado
+-- Deleta o pagamento 10 #2
 DELETE FROM pagamentos WHERE id_pagamento = 10;
 
+-- Atualiza status de pagamento do pagamento 1 #3
+UPDATE pagamentos SET status_pagamento = 'Cancelado' WHERE id_pagamento = 1;
+
+-- Atualiza o método de pagamento realizado do pagamento 1 #4
+UPDATE pagamentos SET forma_pagamento = 'Cartão de Crédito' WHERE id_pagamento = 1;
+
+-- Deleta o pagamento 1 #5
+DELETE FROM pagamentos WHERE id_pagamento = 1;
+
+-- Atualiza a data de pagamento do pagamento 3 #6
+UPDATE pagamentos SET data_pagamento = '2026-02-06' WHERE id_pagamento = 3;
+
+-- Deleta o pagamento 2 #7
+DELETE FROM pagamentos WHERE id_pagamento = 2;
+
+-- Atualiza a forma de pagamento do pagamento 4 #8
+UPDATE pagamentos SET forma_pagamento = 'Cartão de Débito' WHERE id_pagamento = 4;
+
+-- Atualiza o status de pagamento do pagamento 8 #9
+UPDATE pagamentos SET status_pagamento = 'Pago' WHERE id_pagamento = 8;
+
+-- Deleta o pagamento 8 #10
+DELETE FROM pagamentos WHERE id_pagamento = 8;
 
 -- TABELA VEICULOS
 
--- Atualiza o status do veículo 10
+-- Atualiza o status do veículo 10 
 UPDATE veiculos SET status = 'Disponível' WHERE id_veiculo = 10;
 
 -- Reajusta o valor da diária do Toyota Corolla
@@ -37,35 +60,35 @@ UPDATE locacoes SET status_locacao = 'Finalizada', data_devolucao = '2026-04-04'
 
 -- TABELA CLIENTES
 
--- Atualiza o telefone do cliente 1
+-- Atualiza o telefone do cliente 1 #1
 UPDATE clientes SET telefone = '(62) 99888-7766' WHERE id_cliente = 1;
 
--- Atualiza o email do cliente 1
+-- Atualiza o email do cliente 1 #2
 UPDATE clientes SET email = 'matheus@gmail.com' WHERE id_cliente = 1;
 
--- Deleta o cliente 1
-DELETE FROM clientes WHERE id_cliente = 1;
+-- Deleta o cliente 1 #3
+DELETE  FROM clientes WHERE id_cliente = 1;
 
--- Atualiza o endereço do cliente 3
+-- Atualiza o endereço do cliente 3 #4
 UPDATE clientes SET endereco = 'Rua A, 67, Carmo-GO' WHERE id_cliente = 3;
 
--- Atualiza o telefone do cliente 3
+-- Atualiza o telefone do cliente 3 #5
 UPDATE clientes SET telefone = '(62) 99777-4411' WHERE id_cliente = 3;
 
--- Atualiza o endereço do cliente 5
-UPDATE clientes SET endereco = 'Rua B, 68, Carmo-GO' WHERE id_cliente = 5;
+-- Atualiza o endereço do cliente #6 
+UPDATE clientes SET endereco = 'Rua B, 68, Carmo-GO' WHERE id_cliente = 6;
 
--- Atualiza o email do cliente 5
+-- Atualiza o email do cliente #7
 UPDATE clientes SET email = 'roger@gmail.com' WHERE id_cliente = 5;
 
--- Deleta o cliente 3
-DELETE FROM clientes WHERE id_cliente = 3;
+-- Deleta o cliente 3 #8
+DELETE  FROM clientes WHERE id_cliente = 3;
 
--- Atualiza o telefone do cliente 5
+-- Atualiza o telefone do cliente 5 #9
 UPDATE clientes SET telefone = '(62) 99333-5566' WHERE id_cliente = 5;
 
--- Deleta o cliente 2
-DELETE FROM clientes WHERE id_cliente = 2;
+-- Deleta o cliente 2 #10
+DELETE  FROM clientes WHERE id_cliente = 2;
 
 
 -- ============================================================================
@@ -73,30 +96,16 @@ DELETE FROM clientes WHERE id_cliente = 2;
 -- ============================================================================
 
 -- 01. Quais veículos estão disponíveis com diária até R$ 200,00?
-SELECT id_veiculo, placa, marca, modelo, categoria, valor_diaria
-FROM veiculos
-WHERE status = 'Disponível'
-  AND valor_diaria <= 200.00
-ORDER BY valor_diaria ASC;
+SELECT id_veiculo, placa, marca, modelo, categoria, valor_diaria FROM veiculos WHERE status = 'Disponível' AND valor_diaria <= 200.00 ORDER BY valor_diaria ASC;
 
 -- 02. Quais veículos estão indisponíveis no momento (Alugado ou Manutenção)?
-SELECT id_veiculo, placa, marca, modelo, status
-FROM veiculos
-WHERE status = 'Alugado'
-   OR status = 'Manutenção'
-ORDER BY modelo ASC;
+SELECT id_veiculo, placa, marca, modelo, status FROM veiculos WHERE status = 'Alugado' OR status = 'Manutenção' ORDER BY modelo ASC;
 
 -- 03. Quais locações foram iniciadas entre 01/01/2026 e 31/03/2026?
-SELECT id_locacao, id_cliente, id_veiculo, data_retirada, valor_total, status_locacao
-FROM locacoes
-WHERE data_retirada BETWEEN '2026-01-01' AND '2026-03-31';
+SELECT id_locacao, id_cliente, id_veiculo, data_retirada, valor_total, status_locacao FROM locacoes WHERE data_retirada BETWEEN '2026-01-01' AND '2026-03-31';
 
 -- 04. Quais clientes moram em Ceres-GO e têm a letra 'a' no nome?
-SELECT id_cliente, nome, telefone, endereco
-FROM clientes
-WHERE endereco LIKE '%Ceres-GO%'
-  AND nome LIKE '%a%'
-ORDER BY nome ASC;
+SELECT id_cliente, nome, telefone, endereco FROM clientes WHERE endereco LIKE '%Ceres-GO%' AND nome LIKE '%a%' ORDER BY nome ASC;
 
 -- 05. Qual o cliente, veículo e funcionário de cada locação finalizada?
 SELECT l.id_locacao,
@@ -171,6 +180,4 @@ LEFT JOIN locacoes l ON v.id_veiculo = l.id_veiculo
 GROUP BY v.id_veiculo, v.modelo, v.placa;
 
 -- 12. Quais são as categorias distintas de veículos cadastradas na frota?
-SELECT DISTINCT categoria
-FROM veiculos
-ORDER BY categoria ASC;
+SELECT DISTINCT categoria FROM veiculos ORDER BY categoria ASC;
