@@ -11,6 +11,15 @@ USE locadora_veiculos;
 -- Manipulação de Dados (UPDATE / DELETE)
 -- ============================================================================
 
+
+-- TABELA LOCAÇÕES
+
+-- Atualiza a locação 7 para finalizada e define a data de devolução #1
+UPDATE locacoes SET status_locacao = 'Finalizada', data_devolucao = '2026-04-04' WHERE id_locacao = 7;
+
+-- Deleta a locação 4 #2
+DELETE FROM locacoes WHERE id_locacao = 4;
+
 -- TABELA PAGAMENTOS
 
 -- Atualiza o status de pagamento do pagamento 7 #1
@@ -45,17 +54,35 @@ DELETE FROM pagamentos WHERE id_pagamento = 8;
 
 -- TABELA VEICULOS
 
--- Atualiza o status do veículo 10 
+-- Atualiza o status do veículo 10 #1
 UPDATE veiculos SET status = 'Disponível' WHERE id_veiculo = 10;
 
--- Reajusta o valor da diária do Toyota Corolla
+-- Atualiza o valor da diária do veículo 6 #2
 UPDATE veiculos SET valor_diaria = 265.00 WHERE id_veiculo = 6;
 
+-- Atualiza o ano do veículo 5 #3 
+UPDATE veiculos SET ano = 2023 WHERE id_veiculo = 5;
 
--- TABELA LOCAÇÕES
+-- Deleta o veículo 4 #4
+DELETE FROM veiculos WHERE id_veiculo = 4;
 
--- Finaliza a locação 7 registrando a data de devolução
-UPDATE locacoes SET status_locacao = 'Finalizada', data_devolucao = '2026-04-04' WHERE id_locacao = 7;
+-- Atualiza o status do veículo 3 #5
+UPDATE veiculos SET status = 'Manutenção' WHERE id_veiculo = 3;
+
+-- Atualiza a placa do veículo 2 #6
+UPDATE veiculos SET placa = 'XYZ9876' WHERE id_veiculo = 2;
+
+-- Atualiza a categoria do veículo 1 #7
+UPDATE veiculos SET categoria = 'SUV' WHERE id_veiculo = 1;
+
+-- Atualiza o valor da diária do veículo 9 #8
+UPDATE veiculos SET valor_diaria = 180.00 WHERE id_veiculo = 9;
+
+-- Atualiza o status do veículo 9 #9
+UPDATE veiculos SET status = 'Alugado' WHERE id_veiculo = 9;
+
+-- Atualiza o status do veículo 10 #10
+UPDATE veiculos SET status = 'Disponível' WHERE id_veiculo = 10;
 
 
 -- TABELA CLIENTES
@@ -75,10 +102,10 @@ UPDATE clientes SET endereco = 'Rua A, 67, Carmo-GO' WHERE id_cliente = 3;
 -- Atualiza o telefone do cliente 3 #5
 UPDATE clientes SET telefone = '(62) 99777-4411' WHERE id_cliente = 3;
 
--- Atualiza o endereço do cliente #6 
+-- Atualiza o endereço do cliente 6 #6 
 UPDATE clientes SET endereco = 'Rua B, 68, Carmo-GO' WHERE id_cliente = 6;
 
--- Atualiza o email do cliente #7
+-- Atualiza o email do cliente 5 #7
 UPDATE clientes SET email = 'roger@gmail.com' WHERE id_cliente = 5;
 
 -- Deleta o cliente 3 #8
@@ -89,6 +116,17 @@ UPDATE clientes SET telefone = '(62) 99333-5566' WHERE id_cliente = 5;
 
 -- Deleta o cliente 2 #10
 DELETE  FROM clientes WHERE id_cliente = 2;
+
+
+-- TABELA FUNCIONÁRIOS
+
+-- Atualiza o cargo do funcionário 1 #1
+UPDATE funcionarios SET cargo = 'Gerente' WHERE id_funcionario = 1;
+
+-- Deleta o funcionário 2 #2
+DELETE FROM funcionarios WHERE id_funcionario = 2;
+
+-- 
 
 
 -- ============================================================================
