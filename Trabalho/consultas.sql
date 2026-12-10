@@ -184,16 +184,16 @@ DELETE FROM funcionarios WHERE id_funcionario = 9;
 -- ============================================================================
 
 -- 01. Quais veículos estão disponíveis com diária até R$ 200,00?
-SELECT * FROM veiculos WHERE status = 'Disponível' AND valor_diaria <= 200.00 ORDER BY valor_diaria ASC;
+SELECT * FROM veiculos WHERE status = 'Disponível' AND valor_diaria <= 200.00;
 
 -- 02. Quais veículos estão indisponíveis no momento (Alugado ou Manutenção)?
-SELECT * FROM veiculos WHERE status = 'Alugado' OR status = 'Manutenção' ORDER BY modelo ASC;
+SELECT * FROM veiculos WHERE status = 'Alugado' OR status = 'Manutenção';
 
 -- 03. Quais locações foram iniciadas entre 01/01/2026 e 31/03/2026?
 SELECT * FROM locacoes WHERE data_retirada BETWEEN '2026-01-01' AND '2026-03-31';
 
 -- 04. Quais clientes moram em Ceres-GO e têm a letra 'a' no nome?
-SELECT * FROM clientes WHERE endereco LIKE '%Ceres-GO%' AND nome LIKE '%a%' ORDER BY nome ASC;
+SELECT * FROM clientes WHERE endereco LIKE '%Ceres-GO%' AND nome LIKE '%a%';
 
 -- 05. Qual o cliente, veículo e funcionário de cada locação finalizada?
 SELECT l.id_locacao,
@@ -268,4 +268,4 @@ LEFT JOIN locacoes l ON v.id_veiculo = l.id_veiculo
 GROUP BY v.id_veiculo, v.modelo, v.placa;
 
 -- 12. Quais são as categorias distintas de veículos cadastradas na frota?
-SELECT DISTINCT categoria FROM veiculos ORDER BY categoria ASC;
+SELECT DISTINCT categoria FROM veiculos;
