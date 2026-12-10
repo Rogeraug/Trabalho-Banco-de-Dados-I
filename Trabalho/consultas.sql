@@ -66,6 +66,19 @@ DELETE FROM locacoes WHERE id_locacao = 5;
 -- Deleta a locação 3 #6
 DELETE FROM locacoes WHERE id_locacao = 3;
 
+-- Atualiza a locação 9 para finalizada e define a data de devolução #7
+UPDATE locacoes SET status_locacao = 'Finalizada', data_devolucao = '2026-04-12' WHERE id_locacao = 9;
+
+-- Atualiza o status da locação 2 para cancelada #8
+UPDATE locacoes SET status_locacao = 'Cancelada' WHERE id_locacao = 2;
+
+-- Atualiaza o valor total da locação 6 #9
+UPDATE locacoes SET valor_total = 450.00 WHERE id_locacao = 6;
+
+-- Atualiza a locação 10 para cancelada #10
+UPDATE locacoes SET status_locacao = 'Cancelada' WHERE id_locacao = 10;
+
+
 
 -- TABELA VEICULOS
 
@@ -171,16 +184,16 @@ DELETE FROM funcionarios WHERE id_funcionario = 9;
 -- ============================================================================
 
 -- 01. Quais veículos estão disponíveis com diária até R$ 200,00?
-SELECT id_veiculo, placa, marca, modelo, categoria, valor_diaria FROM veiculos WHERE status = 'Disponível' AND valor_diaria <= 200.00 ORDER BY valor_diaria ASC;
+SELECT * FROM veiculos WHERE status = 'Disponível' AND valor_diaria <= 200.00 ORDER BY valor_diaria ASC;
 
 -- 02. Quais veículos estão indisponíveis no momento (Alugado ou Manutenção)?
-SELECT id_veiculo, placa, marca, modelo, status FROM veiculos WHERE status = 'Alugado' OR status = 'Manutenção' ORDER BY modelo ASC;
+SELECT * FROM veiculos WHERE status = 'Alugado' OR status = 'Manutenção' ORDER BY modelo ASC;
 
 -- 03. Quais locações foram iniciadas entre 01/01/2026 e 31/03/2026?
-SELECT id_locacao, id_cliente, id_veiculo, data_retirada, valor_total, status_locacao FROM locacoes WHERE data_retirada BETWEEN '2026-01-01' AND '2026-03-31';
+SELECT * FROM locacoes WHERE data_retirada BETWEEN '2026-01-01' AND '2026-03-31';
 
 -- 04. Quais clientes moram em Ceres-GO e têm a letra 'a' no nome?
-SELECT id_cliente, nome, telefone, endereco FROM clientes WHERE endereco LIKE '%Ceres-GO%' AND nome LIKE '%a%' ORDER BY nome ASC;
+SELECT * FROM clientes WHERE endereco LIKE '%Ceres-GO%' AND nome LIKE '%a%' ORDER BY nome ASC;
 
 -- 05. Qual o cliente, veículo e funcionário de cada locação finalizada?
 SELECT l.id_locacao,
